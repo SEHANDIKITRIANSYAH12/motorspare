@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe — MotorSpare Inventory</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #fff;
+            color: #000;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        /* Cover */
+        .cover {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 3px solid #000;
+            padding: 40px;
+            page-break-after: always;
+        }
+        .cover h1 { font-size: 28px; margin-bottom: 8px; letter-spacing: 1px; }
+        .cover h2 { font-size: 14px; font-weight: normal; margin-bottom: 40px; }
+        .cover .meta { text-align: center; font-size: 12px; line-height: 2; }
+
+        /* Screen page */
+        .screen-page {
+            page-break-after: always;
+            padding: 24px 32px 40px;
+            min-height: 100vh;
+        }
+        .screen-title {
+            border-bottom: 2px solid #000;
+            padding-bottom: 8px;
+            margin-bottom: 4px;
+        }
+        .screen-title h2 { font-size: 16px; }
+        .screen-title p { font-size: 10px; color: #444; margin-top: 2px; }
+        .screen-num { font-size: 10px; color: #666; margin-bottom: 16px; }
+
+        /* Wireframe frame */
+        .wf-frame {
+            border: 2px solid #000;
+            height: 620px;
+            display: flex;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        /* Sidebar */
+        .wf-sidebar {
+            width: 180px;
+            border-right: 2px solid #000;
+            background: #e8e8e8;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+        .wf-logo {
+            border-bottom: 1px solid #000;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .wf-logo-box {
+            width: 32px; height: 32px;
+            border: 1px solid #000;
+            background: #fff;
+            flex-shrink: 0;
+        }
+        .wf-logo-text .t1 { font-weight: bold; font-size: 11px; }
+        .wf-logo-text .t2 { font-size: 8px; color: #555; }
+        .wf-nav { flex: 1; padding: 8px 0; }
+        .wf-nav-item {
+            padding: 7px 12px;
+            font-size: 10px;
+            border-left: 3px solid transparent;
+        }
+        .wf-nav-item.active {
+            background: #ccc;
+            border-left-color: #000;
+            font-weight: bold;
+        }
+        .wf-nav-group {
+            font-size: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 10px 12px 4px;
+            color: #555;
+            letter-spacing: 0.5px;
+        }
+        .wf-user {
+            border-top: 1px solid #000;
+            padding: 10px 12px;
+        }
+        .wf-user-avatar {
+            width: 28px; height: 28px;
+            border: 1px solid #000;
+            border-radius: 50%;
+            background: #fff;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        .wf-logout {
+            margin-top: 8px;
+            border: 1px solid #000;
+            padding: 5px;
+            text-align: center;
+            font-size: 9px;
+            background: #ddd;
+        }
+
+        /* Main */
+        .wf-main { flex: 1; display: flex; flex-direction: column; background: #fff; }
+        .wf-header {
+            border-bottom: 1px solid #000;
+            padding: 12px 20px;
+            background: #f5f5f5;
+        }
+        .wf-header h3 { font-size: 14px; }
+        .wf-header p { font-size: 9px; color: #555; }
+        .wf-content { flex: 1; padding: 16px 20px; overflow: hidden; }
+
+        /* Components */
+        .wf-row { display: flex; gap: 12px; margin-bottom: 12px; }
+        .wf-col { flex: 1; }
+        .wf-stat {
+            border: 1px solid #000;
+            padding: 12px;
+            background: #fff;
+            min-height: 70px;
+        }
+        .wf-stat .label { font-size: 9px; color: #555; }
+        .wf-stat .value {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 4px;
+            border-bottom: 1px dashed #999;
+            display: inline-block;
+            min-width: 40px;
+        }
+        .wf-stat .icon-box {
+            float: right;
+            width: 32px; height: 32px;
+            border: 1px dashed #999;
+            background: #f0f0f0;
+        }
+        .wf-card {
+            border: 1px solid #000;
+            padding: 12px;
+            background: #fff;
+        }
+        .wf-card-title {
+            font-weight: bold;
+            font-size: 11px;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed #999;
+        }
+        .wf-btn {
+            border: 1px solid #000;
+            padding: 5px 12px;
+            font-size: 9px;
+            background: #ddd;
+            display: inline-block;
+        }
+        .wf-btn-primary { background: #bbb; font-weight: bold; }
+        .wf-btn-right { float: right; }
+        .wf-search {
+            border: 1px solid #000;
+            padding: 5px 10px;
+            font-size: 9px;
+            color: #888;
+            background: #fff;
+            display: inline-block;
+            min-width: 160px;
+        }
+        .wf-select {
+            border: 1px solid #000;
+            padding: 5px 10px;
+            font-size: 9px;
+            color: #888;
+            background: #fff;
+            display: inline-block;
+            min-width: 120px;
+        }
+        .wf-table { width: 100%; border-collapse: collapse; font-size: 9px; }
+        .wf-table th {
+            border: 1px solid #000;
+            padding: 6px 8px;
+            background: #ddd;
+            text-align: left;
+            font-weight: bold;
+        }
+        .wf-table td {
+            border: 1px solid #000;
+            padding: 6px 8px;
+            background: #fff;
+        }
+        .wf-table td.placeholder { color: #aaa; font-style: italic; }
+        .wf-form-group { margin-bottom: 10px; }
+        .wf-form-group label { display: block; font-size: 9px; font-weight: bold; margin-bottom: 3px; }
+        .wf-input {
+            border: 1px solid #000;
+            padding: 6px 8px;
+            font-size: 9px;
+            color: #888;
+            background: #fff;
+            width: 100%;
+        }
+        .wf-input.half { width: 48%; display: inline-block; }
+        .wf-list-item {
+            border: 1px dashed #999;
+            padding: 8px;
+            margin-bottom: 6px;
+            background: #f9f9f9;
+            display: flex;
+            justify-content: space-between;
+        }
+        .wf-badge {
+            border: 1px solid #000;
+            padding: 2px 6px;
+            font-size: 8px;
+            background: #ccc;
+        }
+        .wf-action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .wf-action-box {
+            border: 2px dashed #999;
+            padding: 14px;
+            text-align: center;
+            font-size: 9px;
+            min-height: 60px;
+        }
+        .wf-action-box .icon { font-size: 16px; margin-bottom: 4px; color: #888; }
+        .wf-login-frame {
+            border: 2px solid #000;
+            height: 620px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e8e8e8;
+            margin-top: 12px;
+        }
+        .wf-login-card {
+            border: 2px solid #000;
+            background: #fff;
+            width: 320px;
+            padding: 28px;
+        }
+        .wf-login-logo {
+            width: 60px; height: 60px;
+            border: 1px solid #000;
+            margin: 0 auto 12px;
+            background: #f0f0f0;
+        }
+        .wf-annotation {
+            margin-top: 12px;
+            padding: 8px 12px;
+            border: 1px dashed #999;
+            font-size: 9px;
+            color: #555;
+            background: #fafafa;
+        }
+        .wf-annotation strong { color: #000; }
+
+        @media print {
+            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .screen-page { page-break-after: always; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+    <div style="width:80px;height:80px;border:2px solid #000;background:#eee;margin-bottom:20px;"></div>
+    <h1>WIREFRAME</h1>
+    <h2>Sistem Inventory Sparepart Motor — MotorSpare</h2>
+    <div class="meta">
+        <p><strong>Total Halaman Wireframe:</strong> 13 layar</p>
+        <p><strong>Tema:</strong> Hitam & Putih</p>
+        <p><strong>Navigasi:</strong> Sidebar kiri + Konten utama kanan</p>
+    </div>
+</div>
+
+<!-- 01 LOGIN -->
+<div class="screen-page">
+    <div class="screen-title"><h2>01 — Halaman Login</h2><p>Autentikasi pengguna sebelum masuk sistem</p></div>
+    <div class="screen-num">Route: /login</div>
+    <div class="wf-login-frame">
+        <div class="wf-login-card">
+            <div class="wf-login-logo"></div>
+            <p style="text-align:center;font-weight:bold;font-size:14px;">MotorSpare</p>
+            <p style="text-align:center;font-size:9px;color:#555;margin-bottom:16px;">Sistem Inventory Sparepart Motor</p>
+            <p style="font-weight:bold;margin-bottom:12px;">Masuk ke Akun Anda</p>
+            <div class="wf-form-group"><label>Email</label><div class="wf-input">[ input email ]</div></div>
+            <div class="wf-form-group"><label>Password</label><div class="wf-input">[ input password ]</div></div>
+            <div style="margin-bottom:14px;font-size:9px;">☐ Ingat saya</div>
+            <div class="wf-btn wf-btn-primary" style="width:100%;text-align:center;padding:10px;">LOGIN</div>
+        </div>
+    </div>
+    <div class="wf-annotation"><strong>Komponen:</strong> Logo, Form Email, Form Password, Checkbox Ingat Saya, Tombol Login</div>
+</div>
+
+<!-- 02 DASHBOARD -->
+<div class="screen-page">
+    <div class="screen-title"><h2>02 — Dashboard</h2><p>Ringkasan statistik inventory hari ini</p></div>
+    <div class="screen-num">Route: /dashboard</div>
+    <div class="wf-frame">
+        <div class="wf-sidebar">
+            <div class="wf-logo"><div class="wf-logo-box"></div><div class="wf-logo-text"><div class="t1">MotorSpare</div><div class="t2">Inventory Sparepart</div></div></div>
+            <div class="wf-nav">
+                <div class="wf-nav-item active">▣ Dashboard</div>
+                <div class="wf-nav-item">▣ Data Sparepart</div>
+                <div class="wf-nav-item">▣ Barang Masuk</div>
+                <div class="wf-nav-item">▣ Barang Keluar</div>
+                <div class="wf-nav-group">Laporan</div>
+                <div class="wf-nav-item">Data Stok Saat Ini</div>
+                <div class="wf-nav-item">Riwayat Barang Masuk</div>
+                <div class="wf-nav-item">Riwayat Barang Keluar</div>
+                <div class="wf-nav-group">User</div>
+                <div class="wf-nav-item">Kelola User</div>
+            </div>
+            <div class="wf-user"><span class="wf-user-avatar"></span>Administrator<br><span style="font-size:8px;color:#555;">Admin</span><div class="wf-logout">LOGOUT</div></div>
+        </div>
+        <div class="wf-main">
+            <div class="wf-header"><h3>Dashboard</h3><p>Ringkasan inventory sparepart motor hari ini</p></div>
+            <div class="wf-content">
+                <div class="wf-row">
+                    <div class="wf-col"><div class="wf-stat"><div class="icon-box"></div><div class="label">Total Sparepart</div><div class="value">##</div></div></div>
+                    <div class="wf-col"><div class="wf-stat"><div class="icon-box"></div><div class="label">Total Stok</div><div class="value">###</div></div></div>
+                    <div class="wf-col"><div class="wf-stat"><div class="icon-box"></div><div class="label">Barang Masuk Hari Ini</div><div class="value">###</div></div></div>
+                    <div class="wf-col"><div class="wf-stat"><div class="icon-box"></div><div class="label">Barang Keluar Hari Ini</div><div class="value">##</div></div></div>
+                </div>
+                <div class="wf-row" style="margin-top:4px;">
+                    <div class="wf-col">
+                        <div class="wf-card" style="min-height:200px;">
+                            <div class="wf-card-title">Stok Rendah (≤ 5) <span style="float:right;font-weight:normal;font-size:9px;">Lihat semua →</span></div>
+                            <div class="wf-list-item"><span>[ Nama Sparepart ]<br><span style="font-size:8px;color:#888;">Kode · Kategori</span></span><span class="wf-badge">#</span></div>
+                            <div class="wf-list-item"><span>[ Nama Sparepart ]<br><span style="font-size:8px;color:#888;">Kode · Kategori</span></span><span class="wf-badge">#</span></div>
+                            <div class="wf-list-item"><span>[ Nama Sparepart ]<br><span style="font-size:8px;color:#888;">Kode · Kategori</span></span><span class="wf-badge">#</span></div>
+                        </div>
+                    </div>
+                    <div class="wf-col">
+                        <div class="wf-card" style="min-height:200px;">
+                            <div class="wf-card-title">Aksi Cepat</div>
+                            <div class="wf-action-grid">
+                                <div class="wf-action-box"><div class="icon">+</div>Tambah Sparepart</div>
+                                <div class="wf-action-box"><div class="icon">←</div>Barang Masuk</div>
+                                <div class="wf-action-box"><div class="icon">→</div>Barang Keluar</div>
+                                <div class="wf-action-box"><div class="icon">↓</div>Cetak PDF</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="wf-annotation"><strong>Komponen:</strong> 4 Kartu Statistik, Daftar Stok Rendah, Grid Aksi Cepat (4 tombol)</div>
+</div>
+
+<!-- 03 DATA SPAREPART LIST -->
+<div class="screen-page">
+    <div class="screen-title"><h2>03 — Data Sparepart (Daftar)</h2><p>Menampilkan dan mengelola data sparepart</p></div>
+    <div class="screen-num">Route: /spareparts</div>
+    <div class="wf-frame">
+        <div class="wf-sidebar">
+            <div class="wf-logo"><div class="wf-logo-box"></div><div class="wf-logo-text"><div class="t1">MotorSpare</div><div class="t2">Inventory Sparepart</div></div></div>
+            <div class="wf-nav">
+                <div class="wf-nav-item">▣ Dashboard</div>
+                <div class="wf-nav-item active">▣ Data Sparepart</div>
+                <div class="wf-nav-item">▣ Barang Masuk</div>
+                <div class="wf-nav-item">▣ Barang Keluar</div>
+            </div>
+            <div class="wf-user"><span class="wf-user-avatar"></span>User<div class="wf-logout">LOGOUT</div></div>
+        </div>
+        <div class="wf-main">
+            <div class="wf-header"><h3>Data Sparepart</h3><p>Kelola data sparepart motor</p></div>
+            <div class="wf-content">
+                <div style="margin-bottom:12px;">
+                    <span class="wf-search">[ Cari kode / nama ]</span>
+                    <span class="wf-select" style="margin-left:6px;">[ Semua Kategori ▾ ]</span>
+                    <span class="wf-btn" style="margin-left:6px;">Filter</span>
+                    <span class="wf-btn wf-btn-primary wf-btn-right">+ Tambah Sparepart</span>
+                </div>
+                <table class="wf-table">
+                    <thead><tr>
+                        <th>Kode Sparepart</th><th>Nama Sparepart</th><th>Kategori</th><th>Supplier</th><th>Harga</th><th>Stok</th><th>Aksi</th>
+                    </tr></thead>
+                    <tbody>
+                        <tr><td>SP-001</td><td class="placeholder">[ Nama ]</td><td class="placeholder">[ Kategori ]</td><td class="placeholder">[ Supplier ]</td><td>Rp ###</td><td>##</td><td>Edit | Hapus</td></tr>
+                        <tr><td>SP-002</td><td class="placeholder">[ Nama ]</td><td class="placeholder">[ Kategori ]</td><td class="placeholder">[ Supplier ]</td><td>Rp ###</td><td>##</td><td>Edit | Hapus</td></tr>
+                        <tr><td>SP-003</td><td class="placeholder">[ Nama ]</td><td class="placeholder">[ Kategori ]</td><td class="placeholder">[ Supplier ]</td><td>Rp ###</td><td>##</td><td>Edit | Hapus</td></tr>
+                        <tr><td>SP-004</td><td class="placeholder">[ Nama ]</td><td class="placeholder">[ Kategori ]</td><td class="placeholder">[ Supplier ]</td><td>Rp ###</td><td>##</td><td>Edit | Hapus</td></tr>
+                        <tr><td>SP-005</td><td class="placeholder">[ Nama ]</td><td class="placeholder">[ Kategori ]</td><td class="placeholder">[ Supplier ]</td><td>Rp ###</td><td>##</td><td>Edit | Hapus</td></tr>
+                    </tbody>
+                </table>
+                <div style="margin-top:10px;font-size:9px;color:#888;text-align:right;">[ ◀ 1 2 3 ▶ ] Pagination</div>
+            </div>
+        </div>
+    </div>
+    <div class="wf-annotation"><strong>Field tabel:</strong> Kode Sparepart, Nama Sparepart, Kategori, Supplier, Harga, Stok, Aksi (Edit/Hapus)</div>
+</div>
+
+<!-- 04 TAMBAH SPAREPART -->
+<div class="screen-page">
+    <div class="screen-title"><h2>04 — Tambah / Edit Sparepart (Form)</h2><p>Form input data sparepart baru atau edit</p></div>
+    <div class="screen-num">Route: /spareparts/create | /spareparts/{id}/edit</div>
+    <div class="wf-frame">
+        <div class="wf-sidebar">
+            <div class="wf-logo"><div class="wf-logo-box"></div><div class="wf-logo-text"><div class="t1">MotorSpare</div></div></div>
+            <div class="wf-nav"><div class="wf-nav-item active">▣ Data Sparepart</div></div>
+            <div class="wf-user"><div class="wf-logout">LOGOUT</div></div>
+        </div>
+        <div class="wf-main">
+            <div class="wf-header"><h3>Tambah Sparepart</h3></div>
+            <div class="wf-content">
+                <div class="wf-card" style="max-width:480px;margin:0 auto;">
+                    <div class="wf-row">
+                        <div class="wf-col"><div class="wf-form-group"><label>Kode Sparepart</label><div class="wf-input">[ SP-000 ]</div></div></div>
+                        <div class="wf-col"><div class="wf-form-group"><label>Nama Sparepart</label><div class="wf-input">[ Nama sparepart ]</div></div></div>
+                    </div>
+                    <div class="wf-row">
+                        <div class="wf-col"><div class="wf-form-group"><label>Kategori</label><div class="wf-input">[ Pilih Kategori ▾ ]</div></div></div>
+                        <div class="wf-col"><div class="wf-form-group"><label>Supplier</label><div class="wf-input">[ Pilih Supplier ▾ ]</div></div></div>
+                    </div>
+                    <div class="wf-row">
+                        <div class="wf-col"><div class="wf-form-group"><label>Harga (Rp)</label><div class="wf-input">[ 0 ]</div></div></div>
+                        <div class="wf-col"><div class="wf-form-group"><label>Stok</label><div class="wf-input">[ 0 ]</div></div></div>
+                    </div>
+                    <div style="margin-top:8px;">
+                        <span class="wf-btn wf-btn-primary">Simpan</span>
+                        <span class="wf-btn" style="margin-left:6px;">Batal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="wf-annotation"><strong>Field form:</strong> Kode Sparepart, Nama Sparepart, Kategori, Supplier, Harga, Stok</div>
+</div>
+
+<!-- 05 BARANG MASUK LIST -->
+<div class="screen-page">
+    <div class="screen-title"><h2>05 — Barang Masuk (Daftar)</h2><p>Riwayat pencatatan barang masuk</p></div>
+    <div class="screen-num">Route: /barang-masuk</div>
+    <div class="wf-frame">
+        <div class="wf-sidebar">
+            <div class="wf-logo"><div class="wf-logo-box"></div><div class="wf-logo-text"><div class="t1">MotorSpare</div></div></div>
+            <div class="wf-nav">
+                <div class="wf-nav-item">▣ Dashboard</div>
+                <div class="wf-nav-item">▣ Data Sparepart</div>
+                <div class="wf-nav-item active">▣ Barang Masuk</div>
+                <div class="wf-nav-item">▣ Barang Keluar</div>
+            </div>
+            <div class="wf-user"><div class="wf-logout">LOGOUT</div></div>
+        </div>
+        <div class="wf-main">
+            <div class="wf-header"><h3>Barang Masuk</h3><p>Riwayat dan pencatatan barang masuk</p></div>
+            <div class="wf-content">
+                <div style="margin-bottom:12px;">
+                    <span class="wf-search">[ Cari sparepart ]</span>
+                    <span class="wf-btn" style="margin-left:6px;">Cari</span>
+                    <span class="wf-btn wf-btn-primary wf-btn-right">+ Catat Barang Masuk</span>
+                </div>
+                <table class="wf-table">
+                    <thead><tr><th>Tanggal</th><th>Sparepart</th><th>Jumlah</th><th>Oleh</th><th>Keterangan</th></tr></thead>
+                    <tbody>
+                        <tr><td>DD/MM/YYYY</td><td class="placeholder">[ Kode — Nama ]</td><td>+##</td><td class="placeholder">[ User ]</td><td class="placeholder">[ Keterangan ]</td></tr>
+                        <tr><td>DD/MM/YYYY</td><td class="placeholder">[ Kode — Nama ]</td><td>+##</td><td class="placeholder">[ User ]</td><td class="placeholder">[ Keterangan ]</td></tr>
+                        <tr><td>DD/MM/YYYY</td><td class="placeholder">[ Kode — Nama ]</td><td>+##</td><td class="placeholder">[ User ]</td><td class="placeholder">[ Keterangan ]</td></tr>
+                        <tr><td>DD/MM/YYYY</td><td class="placeholder">[ Kode — Nama ]</td><td>+##</td><td class="placeholder">[ User ]</td><td class="placeholder">[ Keterangan ]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="wf-annotation"><strong>Field tabel:</strong> Tanggal, Sparepart, Jumlah, Oleh, Keterangan</div>
+</div>
+
+<!-- 06 BARANG MASUK FORM -->
+<div class="screen-page">
+    <div class="screen-title"><h2>06 — Catat Barang Masuk (Form)</h2><p>Form pencatatan barang masuk ke gudang</p></div>
+    <div class="screen-num">Route: /barang-masuk/create</div>
+    <div class="wf-frame">
+        <div class="wf-sidebar">
+            <div class="wf-logo"><div class="wf-logo-box"></div><div class="wf-logo-text"><div class="t1">MotorSpare</div></div></div>
+            <div class="wf-nav"><div class="wf-nav-item active">▣ Barang Masuk</div></div>
+            <div class="wf-user"><div class="wf-logout">LOGOUT</div></div>
+        </div>
+        <div class="wf-main">
+            <div class="wf-header"><h3>Catat Barang Masuk</h3></div>
+            <div class="wf-content">
+                <div class="wf-card" style="max-width:380px;margin:0 auto;">
+                    <div class="wf-form-group"><label>Tanggal</label><div class="wf-input">[ DD/MM/YYYY ]</div></div>
+                    <div class="wf-form-group"><label>Sparepart</label><div class="wf-input">[ Pilih Sparepart ▾ ]</div></div>
+                    <div class="wf-form-group"><label>Jumlah</label><div class="wf-input">[ 1 ]</div></div>
+                    <div class="wf-form-group"><label>Keterangan (opsional)</label><div class="wf-input" style="height:40px;">[ ... ]</div></div>
+                    <span class="wf-btn wf-btn-primary">Simpan</span>
+                    <span class="wf-btn" style="margin-left:6px;">Batal</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="wf-annotation"><strong>Field form:</strong> Tanggal, Sparepart, Jumlah, Keterangan</div>
+</div>
+
+<!-- 07 BARANG KELUAR LIST -->
+<div class="screen-page">
+    <div class="screen-title"><h2>07 — Barang Keluar (Daftar)</h2><p>Riwayat pencatatan barang keluar</p></div>
+    <div class="screen-num">Route: /barang-keluar</div>
+    <div class="wf-frame">
+        <div class="wf-sidebar">
+            <div class="wf-logo"><div class="wf-logo-box"></div><div class="wf-logo-text"><div class="t1">MotorSpare</div></div></div>
+            <div class="wf-nav">
+                <div class="wf-nav-item">▣ Dashboard</div>
+                <div class="wf-nav-item">▣ Barang Masuk</div>
+                <div class="wf-nav-item active">▣ Barang Keluar</div>
+            </div>
+            <div class="wf-user"><div class="wf-logout">LOGOUT</div></div>
+        </div>
+        <div class="wf-main">
+            <div class="wf-header"><h3>Barang Keluar</h3><p>Riwayat dan pencatatan barang keluar</p></div>
+            <div class="wf-content">
+                <div style="margin-bottom:12px;">
+                    <span class="wf-search">[ Cari sparepart ]</span>
+                    <span class="wf-btn" style="margin-left:6px;">Cari</span>
+                    <span class="wf-btn wf-btn-primary wf-btn-right">+ Catat Barang Keluar</span>
+                </div>
+                <table class="wf-table">
+                    <thead><tr><th>Tanggal</th><th>Sparepart</th><th>Jumlah</th><th>Oleh</th><th>Keterangan</th></tr></thead>
+                    <tbody>
+                        <tr><td>DD/MM/YYYY</td><td class="placeholder">[ Kode — Nama ]</td><td>-##</td><td class="placeholder">[ User ]</td><td class="placeholder">[ Keterangan ]</td></tr>
+                        <tr><td>DD/MM/YYYY</td><td class="placeholder">[ Kode — Nama ]</td><td>-##</td><td class="placeholder">[ User ]</td><td class="placeholder">[ Keterangan ]</td></tr>
+                        <tr><td>DD/MM/YYYY</td><td class="placeholder">[ Kode — Nama ]</td><td>-##</td><td class="placeholder">[ User ]</td><td class="placeholder">[ Keterangan ]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="wf-annotation"><strong>Field tabel:</strong> Tanggal, Sparepart, Jumlah, Oleh, Keterangan</div>
+</div>
+
+<!-- 08 BARANG KELUAR FORM -->
+<div class="screen-page">
+    <div class="screen-title"><h2>08 — Catat Barang Keluar (Form)</h2><p>Form pencatatan barang keluar dari gudang</p></div>
+    <div class="screen-num">Route: /barang-keluar/create</div>
+    <div class="wf-frame">
+        <div class="wf-sidebar">
+            <div class="wf-logo"><div class="wf-logo-box"></div><div class="wf-logo-text"><div class="t1">MotorSpare</div></div></div>
+            <div class="wf-nav"><div class="wf-nav-item active">▣ Barang Keluar</div></div>
+            <div class="wf-user"><div class="wf-logout">LOGOUT</div></div>
+        </div>
+        <div class="wf-main">
+            <div class="wf-header"><h3>Catat Barang Keluar</h3></div>
+            <div class="wf-content">
+                <div class="wf-card" style="max-width:380px;margin:0 auto;">
+                    <div class="wf-form-group"><label>Tanggal</label><div class="wf-input">[ DD/MM/YYYY ]</div></div>
+                    <div class="wf-form-group"><label>Sparepart</label><div class="wf-input">[ Pilih Sparepart (stok > 0) ▾ ]</div></div>
+                    <div class="wf-form-group"><label>Jumlah</label><div class="wf-input">[ 1 ]</div></div>
+                    <div class="wf-form-group"><label>Keterangan (opsional)</label><div class="wf-input" style="height:40px;">[ ... ]</div></div>
+                    <span class="wf-btn wf-btn-primary">Simpan</span>
+                    <span class="wf-btn" style="margin-left:6px;">Batal</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="wf-annotation"><strong>Field form:</strong> Tanggal, Sparepart, Jumlah, Keterangan</div>
+</div>
+
+<!-- 09 LAPORAN STOK -->
+<div class="screen-page">
+    <div class="screen-title"><h2>09 — Laporan: Data Stok Saat Ini</h2><p>Laporan kondisi stok sparepart terkini</p></div>
+    <div class="screen-num">Route: /laporan/stok</div>
+    <div class="wf-frame">
+        <div class="wf-sidebar">
+            <div class="wf-logo"><div class="wf-logo-box"></div><div class="wf-logo-text"><div class="t1">MotorSpare</div></div></div>
+            <div class="wf-nav">
+                <div class="wf-nav-group">Laporan</div>
+                <div class="wf-nav-item active">Data Stok Saat Ini</div>
+                <div class="wf-nav-item">Riwayat Barang Masuk</div>
+                <div class="wf-nav-item">Riwayat Barang Keluar</div>
+            </div>
+            <div class="wf-user"><div class="wf-logout">LOGOUT</div></div>
+        </div>
+        <div class="wf-main">
+            <div class="wf-header"><h3>Laporan — Data Stok Saat Ini</h3></div>
+            <div class="wf-content">
+                <div style="margin-bottom:12px;">
+                    <span class="wf-search">[ Cari sparepart ]</span>
+                    <span class="wf-btn" style="margin-left:6px;">Cari</span>
+                    <span class="wf-btn wf-btn-primary wf-btn-right">↓ Cetak PDF</span>
+                </div>
+                <table class="wf-table">
+                    <thead><tr><th>Kode</th><th>Nama</th><th>Kategori</th><th>Supplier</th><th>Harga</th><th>Stok</th></tr></thead>
+                    <tbody>
+                        <tr><td>SP-001</td><td class="placeholder">[ Nama ]</td><td class="placeholder">[ Kat ]</td><td class="placeholder">[ Sup ]</td><td>Rp ###</td><td>##</td></tr>
+                        <tr><td>SP-002</td><td class="placeholder">[ Nama ]</td><td class="placeholder">[ Kat ]</td><td class="placeholder">[ Sup ]</td><td>Rp ###</td><td>##</td></tr>
+                        <tr><td>SP-003</td><td class="placeholder">[ Nama ]</td><td class="placeholder">[ Kat ]</td><td class="placeholder">[ Sup ]</td><td>Rp ###</td><td>##</td></tr>
+                        <tr><td>SP-004</td><td class="placeholder">[ Nama ]</td><td class="placeholder">[ Kat ]</td><td class="placeholder">[ Sup ]</td><td>Rp ###</td><td>##</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="wf-annotation"><strong>Fitur:</strong> Pencarian, Tabel Stok, Tombol Cetak PDF</div>
+</div>
+
+<!-- 10 LAPORAN RIWAYAT MASUK -->
+<div class="screen-page">
+    <div class="screen-title"><h2>10 — Laporan: Riwayat Barang Masuk</h2><p>Laporan historis barang masuk dengan filter tanggal</p></div>
+    <div class="screen-num">Route: /laporan/riwayat-masuk</div>
+    <div class="wf-frame">
+        <div class="wf-sidebar">
+            <div class="wf-logo"><div class="wf-logo-box"></div><div class="wf-logo-text"><div class="t1">MotorSpare</div></div></div>
+            <div class="wf-nav">
+                <div class="wf-nav-group">Laporan</div>
+                <div class="wf-nav-item">Data Stok Saat Ini</div>
+                <div class="wf-nav-item active">Riwayat Barang Masuk</div>
+                <div class="wf-nav-item">Riwayat Barang Keluar</div>
+            </div>
+            <div class="wf-user"><div class="wf-logout">LOGOUT</div></div>
+        </div>
+        <div class="wf-main">
+            <div class="wf-header"><h3>Laporan — Riwayat Barang Masuk</h3></div>
+            <div class="wf-content">
+                <div style="margin-bottom:12px;">
+                    <span class="wf-input" style="width:110px;display:inline-block;">[ Dari ]</span>
+                    <span style="font-size:9px;margin:0 4px;">s/d</span>
+                    <span class="wf-input" style="width:110px;display:inline-block;">[ Sampai ]</span>
+                    <span class="wf-btn" style="margin-left:6px;">Filter</span>
+                    <span class="wf-btn wf-btn-primary wf-btn-right">↓ Cetak PDF</span>
+                </div>
+                <table class="wf-table">
+                    <thead><tr><th>Tanggal</th><th>Sparepart</th><th>Jumlah</th><th>Oleh</th></tr></thead>
+                    <tbody>
+                        <tr><td>DD/MM/YYYY</td><td class="placeholder">[ Kode — Nama ]</td><td>+##</td><td class="placeholder">[ User ]</td></tr>
+                        <tr><td>DD/MM/YYYY</td><td class="placeholder">[ Kode — Nama ]</td><td>+##</td><td class="placeholder">[ User ]</td></tr>
+                        <tr><td>DD/MM/YYYY</td><td class="placeholder">[ Kode — Nama ]</td><td>+##</td><td class="placeholder">[ User ]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="wf-annotation"><strong>Fitur:</strong> Filter tanggal (dari–sampai), Tabel riwayat, Cetak PDF</div>
+</div>
+
+<!-- 11 LAPORAN RIWAYAT KELUAR -->
+<div class="screen-page">
+    <div class="screen-title"><h2>11 — Laporan: Riwayat Barang Keluar</h2><p>Laporan historis barang keluar dengan filter tanggal</p></div>
+    <div class="screen-num">Route: /laporan/riwayat-keluar</div>
+    <div class="wf-frame">
+        <div class="wf-sidebar">
+            <div class="wf-logo"><div class="wf-logo-box"></div><div class="wf-logo-text"><div class="t1">MotorSpare</div></div></div>
+            <div class="wf-nav">
+                <div class="wf-nav-group">Laporan</div>
+                <div class="wf-nav-item">Data Stok Saat Ini</div>
+                <div class="wf-nav-item">Riwayat Barang Masuk</div>
+                <div class="wf-nav-item active">Riwayat Barang Keluar</div>
+            </div>
+            <div class="wf-user"><div class="wf-logout">LOGOUT</div></div>
+        </div>
+        <div class="wf-main">
+            <div class="wf-header"><h3>Laporan — Riwayat Barang Keluar</h3></div>
+            <div class="wf-content">
+                <div style="margin-bottom:12px;">
+                    <span class="wf-input" style="width:110px;display:inline-block;">[ Dari ]</span>
+                    <span style="font-size:9px;margin:0 4px;">s/d</span>
+                    <span class="wf-input" style="width:110px;display:inline-block;">[ Sampai ]</span>
+                    <span class="wf-btn" style="margin-left:6px;">Filter</span>
+                    <span class="wf-btn wf-btn-primary wf-btn-right">↓ Cetak PDF</span>
+                </div>
+                <table class="wf-table">
+                    <thead><tr><th>Tanggal</th><th>Sparepart</th><th>Jumlah</th><th>Oleh</th></tr></thead>
+                    <tbody>
+                        <tr><td>DD/MM/YYYY</td><td class="placeholder">[ Kode — Nama ]</td><td>-##</td><td class="placeholder">[ User ]</td></tr>
+                        <tr><td>DD/MM/YYYY</td><td class="placeholder">[ Kode — Nama ]</td><td>-##</td><td class="placeholder">[ User ]</td></tr>
+                        <tr><td>DD/MM/YYYY</td><td class="placeholder">[ Kode — Nama ]</td><td>-##</td><td class="placeholder">[ User ]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="wf-annotation"><strong>Fitur:</strong> Filter tanggal (dari–sampai), Tabel riwayat, Cetak PDF</div>
+</div>
+
+<!-- 12 KELOLA USER -->
+<div class="screen-page">
+    <div class="screen-title"><h2>12 — Kelola User (Admin)</h2><p>Manajemen akun pengguna sistem</p></div>
+    <div class="screen-num">Route: /users — Hanya Admin</div>
+    <div class="wf-frame">
+        <div class="wf-sidebar">
+            <div class="wf-logo"><div class="wf-logo-box"></div><div class="wf-logo-text"><div class="t1">MotorSpare</div></div></div>
+            <div class="wf-nav">
+                <div class="wf-nav-group">User</div>
+                <div class="wf-nav-item active">Kelola User</div>
+            </div>
+            <div class="wf-user"><div class="wf-logout">LOGOUT</div></div>
+        </div>
+        <div class="wf-main">
+            <div class="wf-header"><h3>Kelola User</h3><p>Manajemen pengguna sistem (Admin)</p></div>
+            <div class="wf-content">
+                <div style="margin-bottom:12px;text-align:right;">
+                    <span class="wf-btn wf-btn-primary">+ Tambah User</span>
+                </div>
+                <table class="wf-table">
+                    <thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Aksi</th></tr></thead>
+                    <tbody>
+                        <tr><td class="placeholder">[ Nama Admin ]</td><td>admin@motorspare.id</td><td><span class="wf-badge">Admin</span></td><td>Edit</td></tr>
+                        <tr><td class="placeholder">[ Nama Staff ]</td><td>staff@motorspare.id</td><td><span class="wf-badge">Staff</span></td><td>Edit | Hapus</td></tr>
+                        <tr><td class="placeholder">[ Nama Staff ]</td><td>staff2@motorspare.id</td><td><span class="wf-badge">Staff</span></td><td>Edit | Hapus</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="wf-annotation"><strong>Field tabel:</strong> Nama, Email, Role (Admin/Staff), Aksi (Edit/Hapus)</div>
+</div>
+
+<!-- 13 TAMBAH USER -->
+<div class="screen-page">
+    <div class="screen-title"><h2>13 — Tambah / Edit User (Form)</h2><p>Form penambahan atau pengeditan akun user</p></div>
+    <div class="screen-num">Route: /users/create | /users/{id}/edit — Hanya Admin</div>
+    <div class="wf-frame">
+        <div class="wf-sidebar">
+            <div class="wf-logo"><div class="wf-logo-box"></div><div class="wf-logo-text"><div class="t1">MotorSpare</div></div></div>
+            <div class="wf-nav"><div class="wf-nav-item active">Kelola User</div></div>
+            <div class="wf-user"><div class="wf-logout">LOGOUT</div></div>
+        </div>
+        <div class="wf-main">
+            <div class="wf-header"><h3>Tambah User</h3></div>
+            <div class="wf-content">
+                <div class="wf-card" style="max-width:380px;margin:0 auto;">
+                    <div class="wf-form-group"><label>Nama</label><div class="wf-input">[ Nama lengkap ]</div></div>
+                    <div class="wf-form-group"><label>Email</label><div class="wf-input">[ email@domain.com ]</div></div>
+                    <div class="wf-form-group"><label>Password</label><div class="wf-input">[ •••••••• ]</div></div>
+                    <div class="wf-form-group"><label>Konfirmasi Password</label><div class="wf-input">[ •••••••• ]</div></div>
+                    <div class="wf-form-group"><label>Role</label><div class="wf-input">[ Staff / Admin ▾ ]</div></div>
+                    <span class="wf-btn wf-btn-primary">Simpan</span>
+                    <span class="wf-btn" style="margin-left:6px;">Batal</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="wf-annotation"><strong>Field form:</strong> Nama, Email, Password, Konfirmasi Password, Role</div>
+</div>
+
+<!-- SITEMAP -->
+<div class="screen-page">
+    <div class="screen-title"><h2>Peta Navigasi Sistem</h2><p>Struktur menu dan alur halaman MotorSpare</p></div>
+    <div style="margin-top:20px;font-family:monospace;font-size:11px;line-height:2;border:2px solid #000;padding:24px;background:#fafafa;">
+        <strong>LOGIN</strong> (/login)<br>
+        &nbsp;&nbsp;└── [Login] ──→ <strong>DASHBOARD</strong> (/dashboard)<br><br>
+        <strong>Sidebar Menu:</strong><br>
+        ├── Dashboard ..................... Statistik + Stok Rendah + Aksi Cepat<br>
+        ├── Data Sparepart .............. Daftar → Tambah/Edit Form<br>
+        ├── Barang Masuk ................ Daftar → Catat Form<br>
+        ├── Barang Keluar ............... Daftar → Catat Form<br>
+        ├── Laporan<br>
+        │&nbsp;&nbsp;&nbsp;├── Data Stok Saat Ini ........ [+ Cetak PDF]<br>
+        │&nbsp;&nbsp;&nbsp;├── Riwayat Barang Masuk ...... [Filter + Cetak PDF]<br>
+        │&nbsp;&nbsp;&nbsp;└── Riwayat Barang Keluar ..... [Filter + Cetak PDF]<br>
+        └── User (Admin only)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;└── Kelola User ............... Daftar → Tambah/Edit Form<br><br>
+        <strong>[Logout]</strong> ──→ kembali ke LOGIN
+    </div>
+</div>
+
+</body>
+</html>
