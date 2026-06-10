@@ -1,6 +1,18 @@
 # MotorSpare — Inventory Sparepart Motor
 
-Sistem manajemen inventory sparepart motor berbasis **Laravel 13**, **SQLite**, dan **Tailwind CSS**.
+Sistem manajemen inventory sparepart motor berbasis **Laravel**, **SQLite**, dan **Tailwind CSS**.
+
+## Branch
+
+| Branch | Laravel | PHP | Keterangan |
+|--------|---------|-----|------------|
+| `main` | 13.x | 8.3+ | Versi utama (laptop/PC modern) |
+| `laravel-11-php82` | 11.x | **8.2+** | Untuk PC kampus PHP 8.2 |
+
+Clone branch kampus:
+```bash
+git clone -b laravel-11-php82 https://github.com/SEHANDIKITRIANSYAH12/motorspare.git
+```
 
 ## Fitur
 
