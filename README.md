@@ -9,9 +9,9 @@ Sistem manajemen inventory sparepart motor berbasis **Laravel**, **SQLite**, dan
 | `main` | 13.x | 8.3+ | Versi utama (laptop/PC modern) |
 | `laravel-11-php82` | 11.x | **8.2+** | Untuk PC kampus PHP 8.2 |
 
-Clone branch kampus:
+Clone untuk PC kampus (PHP 8.2):
 ```bash
-git clone -b laravel-11-php82 https://github.com/SEHANDIKITRIANSYAH12/motorspare.git
+git clone https://github.com/SEHANDIKITRIANSYAH12/motorspare11.git
 ```
 
 ## Fitur
